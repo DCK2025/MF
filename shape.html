@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>船型特征｜尖底福船·数字化传承平台</title>
+<style>
+:root{--bg:#03172a;--panel:rgba(9,44,75,.74);--line:rgba(120,190,235,.22);--text:#edf7ff;--muted:#9bb8cf;--accent:#66baff;--accent2:#9fd6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","Noto Sans SC",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:url(a0d2d3d670bf11d025d85657c8c74ad3.png) center/cover no-repeat;filter:saturate(.9)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,14,26,.93) 0%,rgba(2,14,26,.78) 38%,rgba(2,14,26,.55) 70%,rgba(2,14,26,.72) 100%),linear-gradient(180deg,rgba(2,14,26,.35),rgba(2,14,26,.8))}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}
+header{position:sticky;top:0;z-index:50;height:70px;display:flex;align-items:center;gap:18px;padding:0 26px;background:rgba(3,20,37,.9);border-bottom:1px solid rgba(120,190,235,.2);backdrop-filter:blur(16px)}
+.logo{display:flex;align-items:center;gap:10px;flex:0 0 210px}
+.logo .mark{width:36px;height:36px;border:1px solid rgba(120,190,235,.5);border-radius:9px;display:grid;place-items:center;font-size:19px;color:#bfe2ff;background:linear-gradient(145deg,#1b4d75,#0e3050)}
+.logo .ltext{display:flex;flex-direction:column;line-height:1.1}
+.logo .ltext b{font-family:"STKaiti","KaiTi",serif;font-size:20px;letter-spacing:2px}
+.logo .ltext small{font-size:9px;letter-spacing:2px;color:#8fb4cf;margin-top:3px}
+.nav{display:flex;flex:1;justify-content:center;gap:2px;height:100%}
+.navitem{position:relative;display:flex;align-items:center;gap:8px;color:var(--muted);white-space:nowrap;padding:0 12px;font-size:13px;transition:.25s}
+.navitem i{font-style:normal;font-size:15px;color:#87aec9;transition:.25s}
+.navitem:hover,.navitem.active{color:#fff}
+.navitem:hover i,.navitem.active i{color:var(--accent);transform:scale(1.12);filter:drop-shadow(0 0 6px var(--accent))}
+.nav .navitem.active:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:26px;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.search{width:150px;height:34px;border:1px solid rgba(120,190,235,.35);border-radius:20px;display:flex;align-items:center;gap:7px;padding:0 13px;color:#89aac4;font-size:12px;background:rgba(8,42,70,.5)}
+.search i{font-style:normal;font-size:16px;color:#87aec9}
+.avatar{width:34px;height:34px;border-radius:50%;border:1px solid rgba(120,190,235,.5);display:grid;place-items:center;background:linear-gradient(145deg,#1b4d75,#0e3050);font-size:15px}
+.side{position:fixed;left:0;top:70px;bottom:0;width:168px;z-index:40;background:rgba(5,28,50,.88);border-right:1px solid rgba(120,190,235,.18);padding:34px 0;backdrop-filter:blur(12px)}
+.side .navitem{height:46px;padding:0 20px;gap:12px;font-size:13px}
+.side .navitem.active{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 24%,transparent),transparent);color:#fff}
+.side .navitem.active i{color:var(--accent)}
+.side .navitem.active:after{content:"";position:absolute;left:0;top:12%;bottom:12%;width:3px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.wrap{margin-left:168px;padding:0 clamp(28px,5vw,74px) 70px;max-width:1500px}
+.hero{padding:60px 0 40px;position:relative}
+.hero .kicker{font-size:11px;letter-spacing:.42em;color:var(--accent);text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-family:"STKaiti","KaiTi",serif;font-size:clamp(46px,6vw,80px);line-height:1.05;letter-spacing:2px;text-shadow:0 6px 30px rgba(0,0,0,.5);display:flex;align-items:center;gap:18px}
+.hero h1 .tag{font-family:"Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:2px;color:#fff;background:var(--accent);padding:5px 9px;border-radius:4px;writing-mode:vertical-rl}
+.hero .lead{font-size:clamp(14px,1.5vw,17px);color:#cfe2f0;margin-top:18px;max-width:620px;letter-spacing:1px}
+.hero .rule{width:70px;height:3px;background:var(--accent);box-shadow:0 0 12px var(--accent);margin-top:22px;border-radius:2px}
+.hero>*{animation:up .6s both}
+.hero>*:nth-child(2){animation-delay:.06s}.hero>*:nth-child(3){animation-delay:.12s}.hero>*:nth-child(4){animation-delay:.18s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.stitle{font-size:19px;font-weight:600;margin:20px 0 22px;padding-left:12px;border-left:4px solid var(--accent);letter-spacing:1px}
+.stitle small{font-weight:400;color:var(--muted);font-size:12px;margin-left:12px;letter-spacing:.1em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 16px 40px rgba(0,0,0,.25)}
+footer{border-top:1px solid rgba(120,190,235,.16);margin-left:168px;padding:22px clamp(28px,5vw,74px);color:#8fb0c8;font-size:11px;letter-spacing:.5px}
+.modal{position:fixed;z-index:100;inset:0;background:rgba(0,8,16,.8);backdrop-filter:blur(12px);display:none;place-items:center;padding:20px}
+.modal.show{display:grid}
+.modalbox{width:min(620px,92vw);background:#0a2e4d;border:1px solid #3c81ad;border-radius:16px;padding:28px;box-shadow:0 20px 70px rgba(0,0,0,.55)}
+.modalbox h2{font-family:"STKaiti","KaiTi",serif;font-size:30px;margin:10px 0}
+.modalbox p{color:#b8ccda;line-height:1.9;font-size:14px}
+.close{float:right;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+@media(max-width:980px){
+ .nav,.search,.avatar{display:none}header{padding:0 16px}.logo{flex:1}
+ .side{display:none}.wrap{margin-left:0;padding:0 18px 50px}footer{margin-left:0;padding:20px 18px}
+}
+
+:root{--accent:#5fc8ff;--accent2:#a3e2ff}
+
+.anatomy{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;max-width:1120px}
+.figure{position:relative;padding:22px;display:grid;place-items:center;overflow:hidden;min-height:380px;background:radial-gradient(ellipse at 50% 55%,rgba(95,200,255,.12),transparent 70%)}
+.figure img{max-width:100%;max-height:340px;object-fit:contain;filter:brightness(1.1)}
+.hot{position:absolute;display:flex;align-items:center;gap:8px}
+.hot span{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#04223c;font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(95,200,255,.14),0 0 16px var(--accent)}
+.hot em{font-style:normal;font-size:12px;color:#fff;background:rgba(3,20,37,.85);padding:4px 9px;border-radius:5px;border:1px solid var(--line)}
+.features{display:flex;flex-direction:column;gap:12px}
+.feat{display:flex;gap:16px;padding:16px 18px;align-items:flex-start;transition:.25s}
+.feat:hover{border-color:var(--accent);transform:translateX(4px)}
+.feat b{font-family:"STKaiti","KaiTi",serif;font-size:30px;color:var(--accent);line-height:1}
+.feat h3{font-size:15px;margin-bottom:3px}
+.feat p{font-size:12px;color:#bcd4e6;line-height:1.65}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1120px;margin-top:24px}
+.metrics .panel{padding:18px;text-align:center}
+.metrics span{display:block;font-size:11px;color:var(--muted);letter-spacing:2px}
+.metrics b{display:block;font-size:30px;color:var(--accent);font-family:"STKaiti","KaiTi",serif;margin-top:6px}
+.metrics small{font-size:13px;color:var(--muted);margin-left:3px}
+@media(max-width:900px){.anatomy{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+
+/* ==== 导航图标重设计：顶部纯文字 / 侧栏线条图标 ==== */
+.nav .navitem{gap:0;padding-left:14px;padding-right:14px}
+.nav .navitem i,.nav .navitem .ico{display:none!important}
+.side .navitem{gap:12px}
+.navitem .ico{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:0 0 21px;color:#7fa9c6;transition:color .25s,transform .25s,filter .25s}
+.navitem .ico svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.side .navitem:hover .ico,.side .navitem.active .ico{color:var(--accent,var(--blue));transform:scale(1.09);filter:drop-shadow(0 0 6px var(--accent,var(--blue)))}
+.side .navitem.active .ico{stroke-width:1.95}
+</style> <link rel="stylesheet" href="search.css">
+</head><body>
+<header>
+ <a class="logo" href="index.html"><span class="mark">⚓</span><span class="ltext"><b>尖底福船</b><small>数字化传承平台</small></span></a>
+ <nav class="nav">
+   <a class="navitem" href="index.html"><span>首页</span></a>
+   <a class="navitem" href="origin.html"><span>福船探源</span></a>
+   <a class="navitem active" href="shape.html"><span>船型特征</span></a>
+   <a class="navitem" href="bulkhead.html"><span>水密隔舱</span></a>
+   <a class="navitem" href="craft.html"><span>造船技艺</span></a>
+   <a class="navitem" href="ships.html"><span>名船巡礼</span></a>
+   <a class="navitem" href="lineage.html"><span>传承谱系</span></a>
+   <a class="navitem" href="talk.html"><span>互动交流</span></a>
+ </nav>
+ <div class="sbox" id="navSearch">
+  <div class="sbox-field">
+   <svg class="sbox-searchicon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input class="sbox-input" type="text" placeholder="搜索福船文化、技艺、名船…" autocomplete="off">
+   <button class="sbox-clear" type="button" title="清空">×</button>
+  </div>
+  <button class="sbox-btn" type="button" title="搜索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <div class="sbox-panel"></div>
+ </div><div class="avatar">♙</div>
+</header>
+<aside class="side">
+ <a class="navitem" href="index.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg></span><span>首页</span></a>
+ <a class="navitem" href="origin.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.3 5-5 2.3 2.3-5z"/></svg></span><span>历史沿革</span></a>
+ <a class="navitem active" href="shape.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5 12 17l9-3.5-1.8 5.2a2 2 0 0 1-1.9 1.3H6.7a2 2 0 0 1-1.9-1.3z"/><path d="M12 17V4M12 5l5 7H12z"/></svg></span><span>船型特征</span></a>
+ <a class="navitem" href="shape.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-3 8a4 4 0 0 1-3.8 2.7H9.8A4 4 0 0 1 6 17z"/><path d="M6.5 13h11"/></svg></span><span>尖底结构</span></a>
+ <a class="navitem" href="bulkhead.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="9" rx="1.5"/><path d="M9 8v9M15 8v9"/></svg></span><span>水密隔舱</span></a>
+ <a class="navitem" href="craft.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5-2.5 2.5-5-5z"/><path d="M11 8 4 15l2 2 7-7"/></svg></span><span>造船技艺</span></a>
+ <a class="navitem" href="ships.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"/></svg></span><span>名船巡礼</span></a>
+ <a class="navitem" href="lineage.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6 16M12 11.5l6 4.5"/></svg></span><span>传承谱系</span></a>
+ <a class="navitem" href="talk.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a3 3 0 0 1-3 3H8l-4 3v-4a3 3 0 0 1-1-2.2V8a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3z"/><path d="M8 10h8M8 13h5"/></svg></span><span>互动交流</span></a>
+</aside>
+<main class="wrap">
+ <section class="hero">
+  <div class="kicker">Fuzhou Ship · 02 / SHAPE</div>
+  <h1>船型特征 <span class="tag">形制</span></h1>
+  <p class="lead">尖底破浪，宽体稳航，一船集中国古代造船智慧之大成。</p>
+  <div class="rule"></div>
+ </section>
+
+<section>
+ <h2 class="stitle">尖底解构 <small>ANATOMY</small></h2>
+ <div class="anatomy">
+  <div class="figure panel">
+   <img src="assets/hull.jpg" alt="福船结构">
+   <div class="hot" style="top:24%;left:30%"><span>1</span><em>尖底船底</em></div>
+   <div class="hot" style="top:52%;left:62%"><span>2</span><em>水密隔舱</em></div>
+   <div class="hot" style="top:70%;left:44%"><span>3</span><em>多重桅帆</em></div>
+  </div>
+  <div class="features">
+   <div class="feat panel"><b>01</b><div><h3>尖底 V 型</h3><p>吃水深、抗风浪，破浪而行，特别适合远洋航行。</p></div></div>
+   <div class="feat panel"><b>02</b><div><h3>水密隔舱</h3><p>船体分隔独立舱室，一舱破损不蔓延，抗沉性卓越。</p></div></div>
+   <div class="feat panel"><b>03</b><div><h3>宽扁船身</h3><p>船体宽大稳当，载货量大，兼具稳定与适航。</p></div></div>
+   <div class="feat panel"><b>04</b><div><h3>多桅硬帆</h3><p>善用侧风，操纵灵活，适应复杂多变的海况。</p></div></div>
+  </div>
+ </div>
+ <div class="metrics">
+  <div class="panel"><span>船长</span><b>≈ 30<small>米</small></b></div>
+  <div class="panel"><span>船宽</span><b>≈ 8.5<small>米</small></b></div>
+  <div class="panel"><span>隔舱</span><b>12<small>道</small></b></div>
+  <div class="panel"><span>适航</span><b>远洋<small>级</small></b></div>
+ </div>
+</section>
+</main>
+<footer>© 2025 尖底福船 · 数字化传承平台　　传承海洋文化，守护非遗记忆</footer>
+<div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closeInfo()">×</button><div style="color:var(--accent);font-size:10px;letter-spacing:.25em">INTERACTIVE MODULE</div><h2 id="modalTitle">船型特征</h2><p id="modalText">本栏目内容持续建设中。</p></div></div>
+<script>
+function openInfo(t){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=(typeof MSGS!=='undefined'&&MSGS[t])||'本栏目内容持续建设中，后续将接入图文与交互模块。';document.getElementById('modal').classList.add('show')}
+function closeInfo(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal')closeInfo()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeInfo()});
+var MSGS="{}{}";
+
+</script>
+<script src="search-data.js"></script>
+<script src="search-ui.js"></script>
+</body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>词条详情 - 尖底福船数字化传承平台</title>
+<link rel="stylesheet" href="search.css">
+<style>
+:root{--blue:#5bbaff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#dceaf5;background:linear-gradient(180deg,rgba(4,26,45,.6),rgba(4,26,45,.35)),url(a0d2d3d670bf11d025d85657c8c74ad3.png) center/cover fixed no-repeat;background-color:#04182b;min-height:100vh}
+a{color:inherit;text-decoration:none}
+header{height:76px;display:flex;align-items:center;padding:0 30px;background:rgba(3,23,42,.86);border-bottom:1px solid rgba(100,181,233,.28);backdrop-filter:blur(14px);position:relative;z-index:50}
+.logo{display:flex;align-items:center;gap:10px;width:255px;flex:0 0 255px}
+.logo .mark{font-size:28px;color:var(--blue)}
+.logo .ltext b{display:block;font-family:"STKaiti","KaiTi",serif;font-size:21px;color:#fff}
+.logo .ltext small{display:block;font-size:10px;color:#8fb6d2;letter-spacing:2px}
+.nav{flex:1;display:flex;justify-content:center;gap:2px;height:100%}
+.nav .navitem{padding:0 13px;height:100%;display:flex;align-items:center;font-size:13.5px;color:#9bb8cf}
+.nav .navitem:hover{color:#fff}
+.avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid rgba(102,186,255,.5);margin-left:12px;display:grid;place-items:center;background:linear-gradient(145deg,#1b4d75,#0e3050)}
+.wrap{max-width:900px;margin:0 auto;padding:30px 28px 60px;position:relative;z-index:10}
+.crumb{font-size:12px;color:#89aac4;margin-bottom:20px}
+.crumb a:hover{color:var(--blue)}
+.art-head{border-bottom:1px solid rgba(102,186,255,.22);padding-bottom:22px;margin-bottom:26px}
+.art-head h1{font-family:"STKaiti","KaiTi",serif;font-size:34px;color:#fff;margin-bottom:14px;line-height:1.3}
+.art-info{display:flex;gap:18px;font-size:12px;color:#8fb6d2;flex-wrap:wrap}
+.art-cover{width:100%;max-height:380px;object-fit:cover;border-radius:14px;margin-bottom:26px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.art-body{font-size:15px;line-height:2;color:#cfe0ee}
+.art-body p{margin-bottom:18px;text-indent:2em}
+.lead{font-size:16px;color:#e6f2fa;border-left:3px solid var(--blue);padding-left:16px;margin-bottom:26px;text-indent:0;background:rgba(9,42,70,.4);padding:14px 16px;border-radius:0 8px 8px 0}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.tagrow span{padding:5px 13px;border:1px solid rgba(102,186,255,.3);border-radius:16px;font-size:12px;color:#9fc4de}
+.back{display:inline-block;margin-top:30px;padding:9px 20px;border:1px solid rgba(102,186,255,.4);border-radius:20px;color:#bcd8ec;font-size:13px;transition:.2s}
+.back:hover{border-color:var(--blue);color:#fff;background:rgba(40,110,170,.3)}
+@media(max-width:900px){.nav{display:none}.art-head h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="index.html"><span class="mark">⚓</span><span class="ltext"><b>尖底福船</b><small>数字化传承平台</small></span></a>
+ <nav class="nav">
+  <a class="navitem" href="index.html"><span>首页</span></a>
+  <a class="navitem" href="origin.html"><span>福船探源</span></a>
+  <a class="navitem" href="shape.html"><span>船型特征</span></a>
+  <a class="navitem" href="bulkhead.html"><span>水密隔舱</span></a>
+  <a class="navitem" href="craft.html"><span>造船技艺</span></a>
+  <a class="navitem" href="ships.html"><span>名船巡礼</span></a>
+  <a class="navitem" href="lineage.html"><span>传承谱系</span></a>
+  <a class="navitem" href="talk.html"><span>互动交流</span></a>
+ </nav>
+ <div class="sbox" id="navBox">
+  <div class="sbox-field">
+   <svg class="sbox-searchicon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input class="sbox-input" type="text" placeholder="搜索福船文化、技艺、名船…" autocomplete="off">
+   <button class="sbox-clear" type="button">×</button>
+  </div>
+  <button class="sbox-btn" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <div class="sbox-panel"></div>
+ </div>
+ <div class="avatar">♙</div>
+</header>
+<div class="wrap">
+ <div class="crumb"><a href="index.html">首页</a> › <a href="search.html">搜索</a> › <b id="crumbT">词条详情</b></div>
+ <article>
+  <div class="art-head">
+   <h1 id="artTitle">加载中…</h1>
+   <div class="art-info"><span id="artSource"></span><span id="artAuthor"></span><span id="artViews"></span></div>
+  </div>
+  <img class="art-cover" id="artCover" alt="" style="display:none">
+  <div class="art-body">
+   <div class="lead" id="artSummary"></div>
+   <div id="artContent"></div>
+  </div>
+  <div class="tagrow" id="artTags"></div>
+ </article>
+ <a class="back" href="javascript:history.back()">← 返回搜索结果</a>
+</div>
+<script src="search-data.js"></script>
+<script src="search-ui.js"></script>
+<script>
+(function(){
+  var id = new URLSearchParams(location.search).get('id');
+  var local = null;
+  (window.FUCHUAN_INDEX||[]).forEach(function(x){if(x.kind==='article'&&String(x.id)===String(id))local=x;});
+  if(local){
+    document.getElementById('artTitle').textContent=local.title;
+    document.getElementById('artSummary').textContent=local.summary;
+    document.getElementById('artSource').textContent='来源：'+(local.meta.split('·').pop()||'平台整理').trim();
+    document.getElementById('artAuthor').textContent='作者：平台编辑';
+    document.getElementById('artViews').textContent='';
+    if(local.cover){var c=document.getElementById('artCover');c.src=local.cover;c.style.display='block';}
+    document.getElementById('artContent').innerHTML='<p>'+window.FC.esc(local.summary)+'</p><p>本词条为尖底福船数字化传承平台收录的核心内容。福船是中国古代著名的远洋帆船船型，以尖底、高艉、水密隔舱为主要特征，在海上丝绸之路与郑和下西洋中发挥了重要作用。水密隔舱福船制造技艺已列入非物质文化遗产名录，值得当代持续保护与传承。</p>';
+    document.getElementById('crumbT').textContent=local.title;
+    document.getElementById('artTags').innerHTML=['福船','非遗','航海文化'].map(function(t){return '<span># '+t+'</span>';}).join('');
+    return;
+  }
+  fetch(window.FC.API+'/api/content/article?id='+id,{signal:AbortSignal.timeout(2000)})
+    .then(function(r){return r.json();}).then(function(j){
+      if(j.code!==0||!j.data)throw new Error('not found');
+      var d=j.data;
+      document.getElementById('artTitle').textContent=d.title;
+      document.getElementById('artSummary').textContent=d.summary||'';
+      document.getElementById('artSource').textContent='来源：'+(d.source||'平台整理');
+      document.getElementById('artAuthor').textContent='作者：'+(d.author||'平台编辑');
+      document.getElementById('artViews').textContent='阅读：'+(d.view_count||0);
+      if(d.cover){var c=document.getElementById('artCover');c.src=d.cover;c.style.display='block';}
+      document.getElementById('artContent').innerHTML=(d.content||'').split(/\n+/).map(function(p){return '<p>'+window.FC.esc(p)+'</p>';}).join('');
+      document.getElementById('crumbT').textContent=d.title;
+    }).catch(function(){document.getElementById('artTitle').textContent='内容加载失败（请启动后端服务或检查链接）';});
+})();
+</script>
+</body>
+</html>

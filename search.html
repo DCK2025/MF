@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜索结果 - 尖底福船数字化传承平台</title>
+<link rel="stylesheet" href="search.css">
+<style>
+:root{--blue:#5bbaff;--bg:#04182b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#dceaf5;background:linear-gradient(180deg,rgba(4,26,45,.55),rgba(4,26,45,.3)),url(a0d2d3d670bf11d025d85657c8c74ad3.png) center/cover fixed no-repeat;background-color:#04182b;min-height:100vh}
+a{color:inherit;text-decoration:none}
+/* header */
+header{height:76px;display:flex;align-items:center;padding:0 30px;background:rgba(3,23,42,.86);border-bottom:1px solid rgba(100,181,233,.28);backdrop-filter:blur(14px);position:relative;z-index:50}
+.logo{display:flex;align-items:center;gap:10px;width:255px;flex:0 0 255px}
+.logo .mark{font-size:28px;color:var(--blue)}
+.logo .ltext b{display:block;font-family:"STKaiti","KaiTi",serif;font-size:21px;color:#fff;letter-spacing:1px}
+.logo .ltext small{display:block;font-size:10px;color:#8fb6d2;letter-spacing:2px}
+.nav{flex:1;display:flex;justify-content:center;gap:2px;height:100%}
+.nav .navitem{padding:0 13px;height:100%;display:flex;align-items:center;font-size:13.5px;color:#9bb8cf;position:relative}
+.nav .navitem:hover{color:#fff}
+.avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid rgba(102,186,255,.5);margin-left:12px;display:grid;place-items:center;color:#d6e9f7;background:linear-gradient(145deg,#1b4d75,#0e3050)}
+/* 结果区 */
+.wrap{max-width:1180px;margin:0 auto;padding:34px 28px 60px;position:relative;z-index:10}
+.crumb{font-size:12px;color:#89aac4;margin-bottom:16px}
+.crumb a:hover{color:var(--blue)}
+.crumb b{color:#cfe4f3;font-weight:500}
+.search-title{font-family:"STKaiti","KaiTi",serif;font-size:30px;color:#fff;margin-bottom:8px}
+.search-title em{color:var(--blue);font-style:normal}
+.search-meta{font-size:13px;color:#8fb6d2;margin-bottom:24px}
+/* 大搜索框 */
+.bigsearch{display:flex;gap:10px;margin-bottom:26px;position:relative;z-index:20}
+.bigsearch .sbox{flex:1;max-width:720px;height:48px;flex-basis:auto;width:auto}
+.bigsearch .sbox-field{border-radius:24px;padding:0 18px}
+.bigsearch .sbox-input{font-size:14px}
+.bigsearch .sbox-btn{width:48px;height:48px;flex-basis:48px}
+.bigsearch .sbox-btn svg{width:20px;height:20px}
+.bigsearch .sbox-panel{width:100%;top:calc(100% + 8px)}
+/* 分类筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.fbtn{padding:7px 16px;border:1px solid rgba(102,186,255,.3);border-radius:20px;background:rgba(9,42,72,.6);color:#bcd8ec;font-size:12.5px;cursor:pointer;transition:.2s}
+.fbtn:hover{border-color:var(--blue);color:#fff}
+.fbtn.on{background:linear-gradient(145deg,#2f8fd8,#1666aa);border-color:#5bbaff;color:#fff;box-shadow:0 3px 12px rgba(40,140,220,.45)}
+.fbtn span{opacity:.65;font-size:11px;margin-left:3px}
+/* 结果卡片 */
+.results{display:flex;flex-direction:column;gap:14px}
+.res-card{display:flex;gap:18px;padding:16px 18px;border:1px solid rgba(102,186,255,.22);border-radius:14px;background:linear-gradient(120deg,rgba(9,42,70,.82),rgba(6,30,52,.78));backdrop-filter:blur(10px);transition:transform .22s,border-color .22s,box-shadow .22s}
+.res-card:hover{transform:translateY(-2px);border-color:rgba(91,186,255,.6);box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 18px rgba(70,160,230,.2)}
+.res-cover{width:132px;height:88px;flex:0 0 132px;border-radius:9px;overflow:hidden;background:linear-gradient(135deg,#123a5c,#0a2742);display:grid;place-items:center}
+.res-cover img{width:100%;height:100%;object-fit:cover}
+.res-cover .ph{font-size:30px;color:rgba(140,195,230,.35)}
+.res-body{flex:1;min-width:0}
+.res-top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.res-kind{padding:2px 9px;border-radius:11px;font-size:10.5px;color:#fff;font-weight:600}
+.res-meta{font-size:11px;color:#7fa3bf}
+.res-body h3{font-size:17px;color:#fff;margin-bottom:6px;font-weight:600}
+.res-body p{font-size:12.5px;line-height:1.7;color:#adc8dd}
+.res-body mark{color:#fff;background:rgba(91,186,255,.32);padding:0 3px;border-radius:2px}
+.res-go{margin-top:9px;font-size:11.5px;color:var(--blue);display:inline-flex;align-items:center;gap:4px}
+/* 空状态 */
+.empty{text-align:center;padding:70px 20px;color:#8fb6d2}
+.empty .ico{font-size:54px;opacity:.4;margin-bottom:14px}
+.empty h3{color:#cfe4f3;font-size:18px;margin-bottom:8px}
+.empty p{font-size:13px}
+.empty .hotline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+/* 分页 */
+.pager{display:flex;justify-content:center;gap:8px;margin-top:30px}
+.pg{min-width:36px;height:36px;padding:0 10px;border:1px solid rgba(102,186,255,.3);border-radius:9px;background:rgba(9,42,72,.6);color:#bcd8ec;font-size:13px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.pg:hover{border-color:var(--blue);color:#fff}
+.pg.on{background:linear-gradient(145deg,#2f8fd8,#1666aa);border-color:#5bbaff;color:#fff}
+.pg.dis{opacity:.35;cursor:default}
+/* 数据看板 */
+.dash{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:34px;padding:18px 20px;border:1px solid rgba(102,186,255,.18);border-radius:14px;background:rgba(6,28,50,.55)}
+.dash div{text-align:center}
+.dash b{display:block;font-size:22px;color:var(--blue);font-weight:600}
+.dash span{font-size:11px;color:#87a9c2}
+@media(max-width:900px){.nav{display:none}.dash{grid-template-columns:repeat(3,1fr)}.res-cover{width:96px;height:72px;flex-basis:96px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="index.html"><span class="mark">⚓</span><span class="ltext"><b>尖底福船</b><small>数字化传承平台</small></span></a>
+ <nav class="nav">
+  <a class="navitem" href="index.html"><span>首页</span></a>
+  <a class="navitem" href="origin.html"><span>福船探源</span></a>
+  <a class="navitem" href="shape.html"><span>船型特征</span></a>
+  <a class="navitem" href="bulkhead.html"><span>水密隔舱</span></a>
+  <a class="navitem" href="craft.html"><span>造船技艺</span></a>
+  <a class="navitem" href="ships.html"><span>名船巡礼</span></a>
+  <a class="navitem" href="lineage.html"><span>传承谱系</span></a>
+  <a class="navitem" href="talk.html"><span>互动交流</span></a>
+ </nav>
+ <div class="sbox" id="bigBox">
+  <div class="sbox-field">
+   <svg class="sbox-searchicon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input class="sbox-input" type="text" placeholder="搜索福船文化、技艺、名船…" autocomplete="off">
+   <button class="sbox-clear" type="button" title="清空">×</button>
+  </div>
+  <button class="sbox-btn" type="button" title="搜索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <div class="sbox-panel"></div>
+ </div>
+ <div class="avatar">♙</div>
+</header>
+
+<div class="wrap">
+ <div class="crumb"><a href="index.html">首页</a> › <b>搜索结果</b></div>
+ <h1 class="search-title">搜索“<em id="kwShow"></em>”</h1>
+ <div class="search-meta" id="metaShow">正在检索全站内容…</div>
+
+ <div class="bigsearch" id="bigHost">
+  <div class="sbox" id="mainBox">
+   <div class="sbox-field">
+    <svg class="sbox-searchicon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input class="sbox-input" type="text" placeholder="换个关键词试试…" autocomplete="off">
+    <button class="sbox-clear" type="button" title="清空">×</button>
+   </div>
+   <button class="sbox-btn" type="button" title="搜索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+   <div class="sbox-panel"></div>
+  </div>
+ </div>
+
+ <div class="filters" id="filters"></div>
+ <div class="results" id="results"></div>
+ <div class="pager" id="pager"></div>
+ <div class="dash" id="dash" style="display:none"></div>
+</div>
+
+<script src="search-data.js"></script>
+<script src="search-ui.js"></script>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search).get('q') || '';
+  var type = new URLSearchParams(location.search).get('type') || 'all';
+  var page = 1, size = 8;
+  var KIND = window.FUCHUAN_KIND, ACCENT = window.FUCHUAN_ACCENT;
+  var esc = window.FC.esc, mark = window.FC.mark;
+  document.getElementById('kwShow').textContent = q;
+  document.getElementById('mainBox').querySelector('.sbox-input').value = q;
+
+  var TYPES = [['all','全部'],['article','词条'],['ship','名船'],['type','船型'],['part','结构'],['craft','技艺'],['history','史事'],['inheritor','传承人']];
+
+  function renderFilters(){
+    document.getElementById('filters').innerHTML = TYPES.map(function(t){
+      return '<button class="fbtn'+(t[0]===type?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>';
+    }).join('');
+    document.querySelectorAll('.fbtn').forEach(function(b){
+      b.onclick=function(){
+        type=b.getAttribute('data-t'); page=1;
+        location.href='search.html?q='+encodeURIComponent(q)+(type!=='all'?'&type='+type:'');
+      };
+    });
+  }
+
+  function card(r){
+    var cover = r.cover
+      ? '<div class="res-cover"><img src="'+esc(r.cover)+'" alt="" onerror="this.style.display=\'none\'"></div>'
+      : '<div class="res-cover"><span class="ph">⚓</span></div>';
+    return '<a class="res-card" href="'+esc(r.url)+'">'+cover+
+      '<div class="res-body"><div class="res-top">'+
+      '<span class="res-kind" style="background:'+(ACCENT[r.kind]||'#5bbaff')+'">'+esc(KIND[r.kind]||r.kind)+'</span>'+
+      '<span class="res-meta">'+esc(r.meta||'')+'</span></div>'+
+      '<h3>'+mark(r.title,q)+'</h3><p>'+mark(r.summary,q)+'</p>'+
+      '<span class="res-go">查看详情 →</span></div></a>';
+  }
+
+  function renderLocal(){
+    var all = window.FC.localSearch(q, type);
+    var total = all.length, pages = Math.ceil(total/size)||1;
+    page = Math.min(page,pages);
+    var rows = all.slice((page-1)*size, page*size);
+    document.getElementById('metaShow').textContent='找到 '+total+' 条相关内容 · 第 '+page+'/'+pages+' 页 · 本地索引';
+    var box=document.getElementById('results');
+    box.innerHTML = rows.length ? rows.map(card).join('')
+      : '<div class="empty"><div class="ico">⚓</div><h3>没有找到「'+esc(q)+'」相关内容</h3><p>换个关键词试试，或看看热门搜索</p><div class="hotline">'+
+        window.FUCHUAN_HOT.slice(0,6).map(function(h){return '<button class="fbtn" data-w="'+esc(h.keyword)+'">'+esc(h.keyword)+'</button>';}).join('')+'</div></div>';
+    box.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){location.href='search.html?q='+encodeURIComponent(b.getAttribute('data-w'));};});
+    renderPager(pages, true);
+  }
+
+  function renderApi(data){
+    var total=data.total, pages=data.pages||Math.ceil(total/size)||1;
+    page=Math.min(data.page,pages);
+    document.getElementById('metaShow').textContent='找到 '+total+' 条相关内容 · 第 '+page+'/'+pages+' 页 · 数据库实时检索';
+    document.getElementById('results').innerHTML = data.results.length
+      ? data.results.map(card).join('')
+      : '<div class="empty"><div class="ico">⚓</div><h3>没有找到「'+esc(q)+'」相关内容</h3><p>换个关键词试试</p></div>';
+    renderPager(pages, false);
+  }
+
+  function renderPager(pages, local){
+    var p=document.getElementById('pager');
+    if(pages<=1){p.innerHTML='';return;}
+    var h='<button class="pg'+(page<=1?' dis':'')+'" data-p="'+(page-1)+'">‹</button>';
+    for(var i=1;i<=pages;i++) h+='<button class="pg'+(i===page?' on':'')+'" data-p="'+i+'">'+i+'</button>';
+    h+='<button class="pg'+(page>=pages?' dis':'')+'" data-p="'+(page+1)+'">›</button>';
+    p.innerHTML=h;
+    p.querySelectorAll('.pg:not(.dis)').forEach(function(b){
+      b.onclick=function(){
+        page=parseInt(b.getAttribute('data-p'),10);
+        if(local) renderLocal(); else loadApi();
+        window.scrollTo({top:0,behavior:'smooth'});
+      };
+    });
+  }
+
+  function loadApi(){
+    fetch(window.FC.API+'/api/search?q='+encodeURIComponent(q)+'&type='+type+'&page='+page+'&size='+size,{signal:AbortSignal.timeout(2500)})
+      .then(function(r){return r.json();})
+      .then(function(j){ if(j.code===0&&j.data) renderApi(j.data); else renderLocal(); })
+      .catch(function(){ renderLocal(); loadDash(); });
+  }
+
+  function loadDash(){
+    fetch(window.FC.API+'/api/search/stats',{signal:AbortSignal.timeout(1500)})
+      .then(function(r){return r.json();}).then(function(j){
+        if(j.code!==0||!j.data) return;
+        var d=j.data, dbox=document.getElementById('dash');
+        dbox.style.display='grid';
+        dbox.innerHTML=[['知识词条',d.articles],['名船',d.ships],['船型',d.types],['传承人',d.inheritors],['累计搜索',d.searches]]
+          .map(function(x){return '<div><b>'+(x[1]||0)+'</b><span>'+x[0]+'</span></div>';}).join('');
+      }).catch(function(){});
+  }
+
+  renderFilters();
+  if(q){ loadApi(); loadDash(); }
+  else{
+    document.getElementById('kwShow').textContent='全部';
+    document.getElementById('metaShow').textContent='请输入关键词开始搜索';
+    document.getElementById('results').innerHTML='<div class="empty"><div class="ico">⚓</div><h3>探索福船文化宝库</h3><p>在上方输入关键词，搜索词条、名船、船型、技艺等内容</p></div>';
+  }
+})();
+</script>
+</body>
+</html>
